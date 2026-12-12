@@ -1,0 +1,68 @@
+PASS   AC1-masters           圆形/方形头像母版均为 1024x1024
+             sizes={'round': (1024, 1024), 'square': (1024, 1024)}
+PASS   AC1-40px              40x40 实测图与矢量直出图尺寸精确
+             n=40 sizes={'out/avatar-round-40.png': (40, 40), 'out/avatar-square-40.png': (40, 40), 'docs/checks/render/avatar-round-40-vector.png': (40, 40), 'docs/checks/render/avatar-square-40-vector.png': (40, 40)}
+PASS   AC1-contrast          印章字与盘面对比度 >= 4.5:1
+             secondary on primary = 10.53:1
+PASS   AC1-glyph-height      40 px 下印章字墨迹高度 >= 18 px
+             ink height at 40 px = 23.7 px
+PASS   AC1-fidelity          下采样 40 px 与矢量直出 40 px 平均差 <= 10
+             mean abs diff (0-255): round 5.15 square 5.83
+PASS   AC1-crisp             40 px 图中设计色占比 >= 0.55（其余为抗锯齿过渡）
+             crisp share = 0.598
+PASS   AC1-crop-safe         圆形版为圆盘（四角背景）、方形版满版，印章字在 0.90 半径内
+             white corners=True rim=(31, 42, 68) square corner=(31, 42, 68) glyph reach=447.0 px (87.3% radius)
+PASS   AC1-evidence          40 px 测试截图证据存在且尺寸为 1360x640
+             size=(1360, 640)
+PASS   AC2-sizes             四种横幅尺寸齐全、精确，文件名即尺寸
+             four sizes ((900, 383), (1200, 675), (1500, 500), (1584, 396))
+PASS   AC2-vector            横幅 SVG 全为矢量：无 <image>、无 base64 位图、无 <text>
+             flagged=[]
+PASS   AC2-no-platform       横幅文件名不含平台名
+             names=['banner-1584x396', 'banner-1500x500', 'banner-1200x675', 'banner-900x383']
+PASS   AC2-key-visual        四张横幅共用同一主视觉：印章字与品牌字轮廓逐字命中
+             checked 15 outlines x 4 banners
+PASS   AC3-six               六个精选封面齐全，均为 512x512
+             count=6 sizes ok=True
+PASS   AC3-vector-icons      封面图标为矢量：无位图、无 <text>，每个封面含描边路径
+             flagged=[]
+PASS   AC3-uniform           六封面共用同一版式：同底色、同圆环半径、同弧段几何
+             shared background+ring, arc variants=1
+PASS   AC3-labels            每个封面的主题文字轮廓与其标签一致且互不相同
+             labels=['平台介绍', '会员权益', '活动', '资源对接', '创始人播客', '常见问题']
+PASS   AC3-sheet             封面接触表证据存在（760x580）
+             size=(760, 580)
+PASS   AC4-limits            三条简介分别为 30/70/150 字以内（len 计，含标点）
+             limits/lengths=[(30, 26), (70, 52), (150, 103)]
+PASS   AC4-no-contact        简介不含手机号、邮箱、网址或即时通讯号
+             flagged=[]
+PASS   AC4-brand             只用虚构品牌名，未出现真实客户/公司名
+             real-brand hits=none fictional-name=True
+PASS   AC4-channel           联系方式统一为「通过会员端联系管家」
+             phrase in variants [70, 150]
+PASS   AC4-tone              语气指南存在且至少 3 条原则
+             principles=7
+PASS   DLV-signature         员工签名档模板 900x300，含照片示意位与示例字段
+             size=(900, 300) outlines=14
+PASS   DLV-frame             头像框模板 1024 透明底：中心透明、外环不透明
+             mode=RGBA center=[0] ring=[255] opaque=0.121
+PASS   DLV-sources           14 个可编辑 SVG 源文件可解析、viewBox 与画布一致、无 <text>
+             svg=14 flagged=[]
+PASS   DLV-previews          out/ 至少 16 张导出图，且 preview.html 引用全部横幅与封面
+             png=16 missing_refs=[]
+PASS   HYG-secrets           仓库无密钥字面量（令牌/私钥/云凭据）
+             flagged=[]
+PASS   HYG-env-config        可配置项只从环境变量读取（KIT_PRIMARY/KIT_SECONDARY/KIT_ACCENT/KIT_FONT）
+             env names=['KIT_PRIMARY', 'KIT_SECONDARY', 'KIT_ACCENT'] + KIT_FONT
+PASS   HYG-no-abs-path       交付文本不含用户目录绝对路径
+             flagged=[]
+PASS   HYG-no-sha40          交付文本不含 40 位长 sha
+             flagged=[]
+PASS   HYG-no-entities       交付文本无 HTML 实体
+             flagged=[]
+PASS   HYG-no-banned-words   交付文本无临时性禁词（清单见 BANNED 常量）
+             flagged=[]
+PASS   HYG-readme            README 含依赖、运行、测试与 AC 对照章节
+             missing=[]
+
+total 33, passed 33, failed 0

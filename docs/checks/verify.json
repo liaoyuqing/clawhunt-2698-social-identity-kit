@@ -1,0 +1,233 @@
+[
+  {
+    "id": "AC1-masters",
+    "ac": "AC1",
+    "desc": "圆形/方形头像母版均为 1024x1024",
+    "ok": true,
+    "detail": "sizes={'round': (1024, 1024), 'square': (1024, 1024)}"
+  },
+  {
+    "id": "AC1-40px",
+    "ac": "AC1",
+    "desc": "40x40 实测图与矢量直出图尺寸精确",
+    "ok": true,
+    "detail": "n=40 sizes={'out/avatar-round-40.png': (40, 40), 'out/avatar-square-40.png': (40, 40), 'docs/checks/render/avatar-round-40-vector.png': (40, 40), 'docs/checks/render/avatar-square-40-vector.png': (40, 40)}"
+  },
+  {
+    "id": "AC1-contrast",
+    "ac": "AC1",
+    "desc": "印章字与盘面对比度 >= 4.5:1",
+    "ok": true,
+    "detail": "secondary on primary = 10.53:1"
+  },
+  {
+    "id": "AC1-glyph-height",
+    "ac": "AC1",
+    "desc": "40 px 下印章字墨迹高度 >= 18 px",
+    "ok": true,
+    "detail": "ink height at 40 px = 23.7 px"
+  },
+  {
+    "id": "AC1-fidelity",
+    "ac": "AC1",
+    "desc": "下采样 40 px 与矢量直出 40 px 平均差 <= 10",
+    "ok": true,
+    "detail": "mean abs diff (0-255): round 5.15 square 5.83"
+  },
+  {
+    "id": "AC1-crisp",
+    "ac": "AC1",
+    "desc": "40 px 图中设计色占比 >= 0.55（其余为抗锯齿过渡）",
+    "ok": true,
+    "detail": "crisp share = 0.598"
+  },
+  {
+    "id": "AC1-crop-safe",
+    "ac": "AC1",
+    "desc": "圆形版为圆盘（四角背景）、方形版满版，印章字在 0.90 半径内",
+    "ok": true,
+    "detail": "white corners=True rim=(31, 42, 68) square corner=(31, 42, 68) glyph reach=447.0 px (87.3% radius)"
+  },
+  {
+    "id": "AC1-evidence",
+    "ac": "AC1",
+    "desc": "40 px 测试截图证据存在且尺寸为 1360x640",
+    "ok": true,
+    "detail": "size=(1360, 640)"
+  },
+  {
+    "id": "AC2-sizes",
+    "ac": "AC2",
+    "desc": "四种横幅尺寸齐全、精确，文件名即尺寸",
+    "ok": true,
+    "detail": "four sizes ((900, 383), (1200, 675), (1500, 500), (1584, 396))"
+  },
+  {
+    "id": "AC2-vector",
+    "ac": "AC2",
+    "desc": "横幅 SVG 全为矢量：无 <image>、无 base64 位图、无 <text>",
+    "ok": true,
+    "detail": "flagged=[]"
+  },
+  {
+    "id": "AC2-no-platform",
+    "ac": "AC2",
+    "desc": "横幅文件名不含平台名",
+    "ok": true,
+    "detail": "names=['banner-1584x396', 'banner-1500x500', 'banner-1200x675', 'banner-900x383']"
+  },
+  {
+    "id": "AC2-key-visual",
+    "ac": "AC2",
+    "desc": "四张横幅共用同一主视觉：印章字与品牌字轮廓逐字命中",
+    "ok": true,
+    "detail": "checked 15 outlines x 4 banners"
+  },
+  {
+    "id": "AC3-six",
+    "ac": "AC3",
+    "desc": "六个精选封面齐全，均为 512x512",
+    "ok": true,
+    "detail": "count=6 sizes ok=True"
+  },
+  {
+    "id": "AC3-vector-icons",
+    "ac": "AC3",
+    "desc": "封面图标为矢量：无位图、无 <text>，每个封面含描边路径",
+    "ok": true,
+    "detail": "flagged=[]"
+  },
+  {
+    "id": "AC3-uniform",
+    "ac": "AC3",
+    "desc": "六封面共用同一版式：同底色、同圆环半径、同弧段几何",
+    "ok": true,
+    "detail": "shared background+ring, arc variants=1"
+  },
+  {
+    "id": "AC3-labels",
+    "ac": "AC3",
+    "desc": "每个封面的主题文字轮廓与其标签一致且互不相同",
+    "ok": true,
+    "detail": "labels=['平台介绍', '会员权益', '活动', '资源对接', '创始人播客', '常见问题']"
+  },
+  {
+    "id": "AC3-sheet",
+    "ac": "AC3",
+    "desc": "封面接触表证据存在（760x580）",
+    "ok": true,
+    "detail": "size=(760, 580)"
+  },
+  {
+    "id": "AC4-limits",
+    "ac": "AC4",
+    "desc": "三条简介分别为 30/70/150 字以内（len 计，含标点）",
+    "ok": true,
+    "detail": "limits/lengths=[(30, 26), (70, 52), (150, 103)]"
+  },
+  {
+    "id": "AC4-no-contact",
+    "ac": "AC4",
+    "desc": "简介不含手机号、邮箱、网址或即时通讯号",
+    "ok": true,
+    "detail": "flagged=[]"
+  },
+  {
+    "id": "AC4-brand",
+    "ac": "AC4",
+    "desc": "只用虚构品牌名，未出现真实客户/公司名",
+    "ok": true,
+    "detail": "real-brand hits=none fictional-name=True"
+  },
+  {
+    "id": "AC4-channel",
+    "ac": "AC4",
+    "desc": "联系方式统一为「通过会员端联系管家」",
+    "ok": true,
+    "detail": "phrase in variants [70, 150]"
+  },
+  {
+    "id": "AC4-tone",
+    "ac": "AC4",
+    "desc": "语气指南存在且至少 3 条原则",
+    "ok": true,
+    "detail": "principles=7"
+  },
+  {
+    "id": "DLV-signature",
+    "ac": "DLV",
+    "desc": "员工签名档模板 900x300，含照片示意位与示例字段",
+    "ok": true,
+    "detail": "size=(900, 300) outlines=14"
+  },
+  {
+    "id": "DLV-frame",
+    "ac": "DLV",
+    "desc": "头像框模板 1024 透明底：中心透明、外环不透明",
+    "ok": true,
+    "detail": "mode=RGBA center=[0] ring=[255] opaque=0.121"
+  },
+  {
+    "id": "DLV-sources",
+    "ac": "DLV",
+    "desc": "14 个可编辑 SVG 源文件可解析、viewBox 与画布一致、无 <text>",
+    "ok": true,
+    "detail": "svg=14 flagged=[]"
+  },
+  {
+    "id": "DLV-previews",
+    "ac": "DLV",
+    "desc": "out/ 至少 16 张导出图，且 preview.html 引用全部横幅与封面",
+    "ok": true,
+    "detail": "png=16 missing_refs=[]"
+  },
+  {
+    "id": "HYG-secrets",
+    "ac": "HYG",
+    "desc": "仓库无密钥字面量（令牌/私钥/云凭据）",
+    "ok": true,
+    "detail": "flagged=[]"
+  },
+  {
+    "id": "HYG-env-config",
+    "ac": "HYG",
+    "desc": "可配置项只从环境变量读取（KIT_PRIMARY/KIT_SECONDARY/KIT_ACCENT/KIT_FONT）",
+    "ok": true,
+    "detail": "env names=['KIT_PRIMARY', 'KIT_SECONDARY', 'KIT_ACCENT'] + KIT_FONT"
+  },
+  {
+    "id": "HYG-no-abs-path",
+    "ac": "HYG",
+    "desc": "交付文本不含用户目录绝对路径",
+    "ok": true,
+    "detail": "flagged=[]"
+  },
+  {
+    "id": "HYG-no-sha40",
+    "ac": "HYG",
+    "desc": "交付文本不含 40 位长 sha",
+    "ok": true,
+    "detail": "flagged=[]"
+  },
+  {
+    "id": "HYG-no-entities",
+    "ac": "HYG",
+    "desc": "交付文本无 HTML 实体",
+    "ok": true,
+    "detail": "flagged=[]"
+  },
+  {
+    "id": "HYG-no-banned-words",
+    "ac": "HYG",
+    "desc": "交付文本无临时性禁词（清单见 BANNED 常量）",
+    "ok": true,
+    "detail": "flagged=[]"
+  },
+  {
+    "id": "HYG-readme",
+    "ac": "HYG",
+    "desc": "README 含依赖、运行、测试与 AC 对照章节",
+    "ok": true,
+    "detail": "missing=[]"
+  }
+]
